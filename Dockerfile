@@ -11,8 +11,11 @@ LABEL org.opencontainers.image.source="https://github.com/erseco/alpine-chamilo"
 # hadolint ignore=DL3066
 USER root
 # The base image already selects ash with pipefail.
+# Refresh vulnerable packages inherited from the pinned base image.
 # hadolint ignore=DL3018,DL4006,SC2016
-RUN apk add --no-cache php83-bcmath php83-ldap unzip \
+RUN apk add --no-cache --upgrade php83-bcmath php83-ldap unzip \
+        'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' \
+        'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' 'libxml2>=2.13.9-r5' \
     && rm -rf /var/www/html/* \
     && curl -fsSL --retry 5 "https://github.com/chamilo/chamilo-lms/releases/download/v${CHAMILO_VERSION}/chamilo-${CHAMILO_VERSION}.zip" -o /tmp/chamilo.zip \
     && echo "${CHAMILO_SHA256}  /tmp/chamilo.zip" | sha256sum -c - \
