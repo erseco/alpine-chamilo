@@ -1,6 +1,6 @@
 # Development and testing
 
-The Dockerfile pins the `alpine-php-webserver` 3.24/PHP 8.3 manifest and the Chamilo release with its SHA-256. PHP 8.3 matches the release itself: its `composer.json` sets `config.platform.php` to 8.3, and upstream's browser CI runs on 8.3.
+The Dockerfile uses the `alpine-php-webserver` 3.25/PHP 8.3 image and the Chamilo release with its SHA-256. PHP 8.3 matches the release itself: its `composer.json` sets `config.platform.php` to 8.3, and upstream's browser CI runs on 8.3.
 
 ## Checks
 
